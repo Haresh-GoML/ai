@@ -1,0 +1,29 @@
+
+services:
+  api:
+    build: .
+    container_name: ai-service-desk-api
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      APP_NAME: "AI Service Desk"
+      API_VERSION: "v1"
+      DEBUG: "false"
+      DATABASE_URL: "postgresql+asyncpg://postgres:Haresh%40123@host.docker.internal:5432/ai_service_desk"
+      BEDROCK_MODEL_ID: "${BEDROCK_MODEL_ID:-}"
+      DATABASE_READY: "true"
+      AWS_DEMO_MODE: "true"
+      AWS_REGION: "${AWS_REGION:-us-east-1}"
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s

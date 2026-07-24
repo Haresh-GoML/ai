@@ -1,0 +1,17 @@
+commit f0ff9fa3a201b896b7cbb9b6ad1daef1364a0cc4
+Author: Deployment Bot <deploy@sws-ai.com>
+Date:   Mon Jul 20 22:33:57 2026 +0530
+
+    Complete ticket CRUD implementation
+
+A	.env
+A	app/api/__init.py__
+A	app/api/tickets.py
+A	app/core/__init.py__
+A	app/core/config.py
+M	app/main.py
+A	app/models/__init.py__
+A	app/schemas/__init.py__
+A	app/schemas/ticket.py
+A	app/services/__init.py__
+A	app/services/ticket_service.py
